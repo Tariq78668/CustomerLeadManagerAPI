@@ -7,8 +7,8 @@ namespace CustomerLeadManagerDataService.Interfaces
         Task<Customer?> GetCustomerWithImagesAsync(int customerId);
         Task<List<CustomerImage>> GetCustomerImagesAsync(int customerId);
         Task<CustomerImage?> GetCustomerImageByIdAsync(int imageId);
-        void AddCustomerImagesAsync(Customer customer, IEnumerable<CustomerImage> images);
-        void RemoveCustomerImageAsync(CustomerImage image);
+        void AddCustomerImages(Customer customer, IEnumerable<CustomerImage> images);
+        void RemoveCustomerImage(CustomerImage image);
         Task SaveChangesAsync();
     }
 }

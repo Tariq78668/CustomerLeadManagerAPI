@@ -32,13 +32,13 @@ namespace CustomerLeadManagerDataService.Implementation
             return await _context.CustomerImages.FindAsync(imageId);
         }
 
-        public void AddCustomerImagesAsync(Customer customer, IEnumerable<CustomerImage> images)
+        public void AddCustomerImages(Customer customer, IEnumerable<CustomerImage> images)
         {
             foreach (var img in images)
                 customer.Images.Add(img);
         }
 
-        public void RemoveCustomerImageAsync(CustomerImage image)
+        public void RemoveCustomerImage(CustomerImage image)
         {
             _context.CustomerImages.Remove(image);
         }
