@@ -7,8 +7,8 @@ namespace CustomerLeadManagerDataService.Interfaces
         Task<Lead?> GetLeadWithImagesAsync(int leadId);
         Task<List<LeadImage>> GetLeadImagesAsync(int leadId);
         Task<LeadImage?> GetLeadImageByIdAsync(int imageId);
-        void AddLeadImagesAsync(Lead lead, IEnumerable<LeadImage> images);
-        void RemoveLeadImageAsync(LeadImage image);
+        void AddLeadImages(Lead lead, IEnumerable<LeadImage> images);
+        void RemoveLeadImage(LeadImage image);
         Task SaveChangesAsync();
     }
 }

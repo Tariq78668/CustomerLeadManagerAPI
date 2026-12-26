@@ -7,7 +7,6 @@ namespace CustomerLeadManagerBusinessService.Implementation
     public class LeadImageService : ILeadImageService
     {
         private readonly ILeadDataService _leadDataService;
-        private const int MaxImages = 10;
 
         public LeadImageService(ILeadDataService leadDataService)
         {
@@ -24,11 +23,10 @@ namespace CustomerLeadManagerBusinessService.Implementation
             var lead = await _leadDataService.GetLeadWithImagesAsync(leadId);
             if (lead == null) return false;
 
-            if (lead.Images.Count + base64Images.Count > MaxImages)
-                throw new InvalidOperationException($"Max {MaxImages} images allowed.");
+            ImageUploadRules.Check(lead.Images.Count, base64Images);
 
             var newImages = base64Images.Select(b => new LeadImage { Base64Data = b });
-            _leadDataService.AddLeadImagesAsync(lead, newImages);
+            _leadDataService.AddLeadImages(lead, newImages);
             await _leadDataService.SaveChangesAsync();
 
             return true;
@@ -39,7 +37,7 @@ namespace CustomerLeadManagerBusinessService.Implementation
             var image = await _leadDataService.GetLeadImageByIdAsync(imageId);
             if (image == null) return false;
 
-            _leadDataService.RemoveLeadImageAsync(image);
+            _leadDataService.RemoveLeadImage(image);
             await _leadDataService.SaveChangesAsync();
 
             return true;

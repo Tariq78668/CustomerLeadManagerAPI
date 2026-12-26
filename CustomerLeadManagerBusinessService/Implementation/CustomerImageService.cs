@@ -7,7 +7,6 @@ namespace CustomerLeadManagerBusinessService.Implementation
     public class CustomerImageService : ICustomerImageService
     {
         private readonly ICustomerDataService _dataService;
-        private const int MaxImages = 10;
 
         public CustomerImageService(ICustomerDataService dataService) => _dataService = dataService;
 
@@ -21,11 +20,10 @@ namespace CustomerLeadManagerBusinessService.Implementation
             var customer = await _dataService.GetCustomerWithImagesAsync(customerId);
             if (customer == null) return false;
 
-            if (customer.Images.Count + base64Images.Count > MaxImages)
-                throw new InvalidOperationException($"Max {MaxImages} images allowed.");
+            ImageUploadRules.Check(customer.Images.Count, base64Images);
 
             var newImages = base64Images.Select(b => new CustomerImage { Base64Data = b });
-            _dataService.AddCustomerImagesAsync(customer, newImages);
+            _dataService.AddCustomerImages(customer, newImages);
             await _dataService.SaveChangesAsync();
 
             return true;
@@ -36,7 +34,7 @@ namespace CustomerLeadManagerBusinessService.Implementation
             var image = await _dataService.GetCustomerImageByIdAsync(imageId);
             if (image == null) return false;
 
-            _dataService.RemoveCustomerImageAsync(image);
+            _dataService.RemoveCustomerImage(image);
             await _dataService.SaveChangesAsync();
             return true;
         }
